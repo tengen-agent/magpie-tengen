@@ -1,0 +1,5 @@
+packages: []
+nodeLinker: isolated
+strictDepBuilds: true
+engineStrict: true
+saveExact: true

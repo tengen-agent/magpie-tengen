@@ -1,6 +1,18 @@
-import { defineConfig } from "vitest/config";
+import { defineConfig } from "vite-plus";
 
 export default defineConfig({
+  pack: {
+    entry: ["src/index.ts"],
+    format: ["esm"],
+    fixedExtension: false,
+    platform: "neutral",
+    target: "es2022",
+    outDir: "dist",
+    clean: true,
+    dts: true,
+    sourcemap: true,
+    tsconfig: "tsconfig.build.json",
+  },
   test: {
     environment: "node",
     include: ["src/**/*.test.ts", "tests/**/*.test.ts"],

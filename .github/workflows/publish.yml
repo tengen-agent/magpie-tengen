@@ -23,14 +23,16 @@ jobs:
       id-token: write # npm's OIDC exchange and provenance
     steps:
       - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
-          node-version: 24 # npm 11.5+, which speaks trusted publishing
-          cache: pnpm
-          registry-url: https://registry.npmjs.org
+          node-version-file: .node-version
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check:ci
+      - run: pnpm run check:ci
+      - run: pnpm run pack:check
+      - run: tar -xzf artifacts/magpie-tengen.tgz -C artifacts
+      - run: node --test tests/consumer.node.mjs
       - name: tag matches package.json
         if: github.ref_type == 'tag'
         run: |
